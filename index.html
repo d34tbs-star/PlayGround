@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101513" />
+  <link rel="icon" href="data:," />
+  <meta name="description" content="Un juego de terror y supervivencia en un almacén abandonado." />
+  <title>DEAD SHIFT — Sobrevive al turno</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+    <div class="grain"></div><div class="vignette"></div>
+    <div id="menu" class="screen menu">
+      <div class="topbar"><div class="brand"><span class="brand-mark">▰</span> BLACKSITE <span>INTERACTIVE</span></div><div class="top-status"><i></i> SISTEMA ACTIVO <span> / </span> 01:13 AM</div></div>
+      <div class="menu-content">
+        <div class="eyebrow"><span></span> PROTOCOLO DE CONTENCIÓN <b> / </b> 07</div>
+        <h1>DEAD<span>SHIFT</span><sup>™</sup></h1>
+        <div class="title-line"><span>EL TURNO NO HA TERMINADO</span><i></i><b>EST. 1994</b></div>
+        <p class="description">Estás solo. Ellos no.<br>Encuentra la salida antes de que te encuentren a ti.</p>
+        <button id="play" class="play-button"><span class="play-icon">▶</span><span>INICIAR TURNO <small>JUGAR AHORA</small></span><b>↗</b></button>
+        <button id="menu-settings" class="text-button"><span>⚙</span> CONFIGURACIÓN <b>＋</b></button>
+      </div>
+      <div class="menu-side"><div class="side-line"></div><span>INSTALACIÓN 07</span><b>ÁREA RESTRINGIDA</b><div class="coordinates">51° 28' 40.12" N<br>0° 00' 05.31" W</div></div>
+      <div class="menu-footer"><span><b>●</b> UN JUGADOR</span><span>EXPLORA. ESCONDE. SOBREVIVE.</span><span>V 1.0 <b> / </b> ALMACÉN 07</span></div>
+    </div>
+    <div id="hud" class="hidden">
+      <div class="hud-top"><div class="hud-brand"><span>▰</span> DEAD SHIFT <small> / INSTALACIÓN 07</small></div><button id="pause" aria-label="Pausar">Ⅱ</button></div>
+      <div class="objective"><div class="objective-icon">◇</div><div><small>OBJETIVO ACTUAL <b id="count">0 / 3</b></small><strong id="objective-text">Encuentra los 3 núcleos de acceso</strong><span>Explora el almacén y desbloquea la salida.</span></div></div>
+      <div id="alert" class="alert hidden">⚠ &nbsp; ALGO TE ESTÁ BUSCANDO</div>
+      <div class="crosshair"><i></i><i></i></div>
+      <div id="message" class="message">ARRASTRA EL CENTRO PARA MIRAR</div>
+      <div class="hand-label left-label"><span>MANO IZQUIERDA</span><small>IMPULSAR</small></div><div class="hand-label right-label"><span>MANO DERECHA</span><small>IMPULSAR</small></div>
+      <div id="left-stick" class="stick left-stick"><div class="stick-ring"></div><div class="stick-knob"><span>↖</span></div></div>
+      <div id="right-stick" class="stick right-stick"><div class="stick-ring"></div><div class="stick-knob"><span>↗</span></div></div>
+      <div class="bottom-hint"><span>✦</span> USA AMBAS MANOS PARA MOVERTE Y TREPAR</div>
+    </div>
+    <div id="pause-screen" class="overlay hidden"><div class="modal"><div class="modal-kicker">SISTEMA EN PAUSA / 07</div><h2>TURNO EN<br><em>PAUSA.</em></h2><p>El tiempo se detiene. Ellos esperan.</p><button id="resume" class="play-button compact">CONTINUAR <b>→</b></button><button id="pause-settings" class="text-button">⚙ &nbsp; CONFIGURACIÓN <b>＋</b></button><button id="quit" class="text-button">SALIR AL MENÚ <b>↗</b></button></div></div>
+    <div id="settings" class="overlay hidden"><div class="modal settings-modal"><div class="modal-kicker">AJUSTES / CONTROL</div><h2>CONFIGURA<br><em>TU TURNO.</em></h2><label for="sensitivity">SENSIBILIDAD DE CÁMARA <span id="sensitivity-value">50%</span></label><input id="sensitivity" type="range" min="20" max="100" value="50"><p>Arrastra en el centro de la pantalla para mirar. Usa los dos controles inferiores para impulsarte con las manos.</p><button id="settings-back" class="play-button compact">VOLVER <b>→</b></button></div></div>
+    <div id="end-screen" class="overlay hidden"><div class="modal"><div id="end-kicker" class="modal-kicker">REGISTRO DE INCIDENTE / 07</div><h2 id="end-title">TURNO<br><em>TERMINADO.</em></h2><p id="end-copy">No lograste salir. El almacén guarda otro secreto.</p><button id="retry" class="play-button compact">INTENTAR DE NUEVO <b>→</b></button><button id="end-menu" class="text-button">VOLVER AL MENÚ <b>↗</b></button></div></div>
+    <div id="rotate"><div>↻</div><strong>GIRA TU DISPOSITIVO</strong><span>Juega en horizontal para sobrevivir.</span></div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
