@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101410" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>THE HOLLOW — Field Recording 07</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="scene" aria-label="First person forest game"></canvas>
+    <div id="vhs" aria-hidden="true"><div class="scan"></div><div class="grain"></div><div class="vhs-corner">REC <i></i><span id="clock">00:00:00</span></div><div class="tape-label">VHS • FIELD UNIT 07</div></div>
+    <section id="menu" class="screen visible">
+      <div class="menu-shade"></div><div class="menu-content">
+        <p class="eyebrow">A FIELD RECORDING · OCTOBER 1997</p><h1>THE<br><em>HOLLOW</em></h1>
+        <p class="menu-copy">Something is answering from the trees.<br>Find the old cabin. Bring back what you hear.</p>
+        <nav class="menu-actions"><button id="play" class="primary">BEGIN RECORDING <span>↗</span></button><button id="settingsOpen">SETTINGS</button><button id="creditsOpen">CREDITS</button></nav>
+        <p class="menu-foot">USE HEADPHONES · BEST EXPERIENCED IN THE DARK</p>
+      </div>
+      <div class="menu-mark">BLACK<br>WATER<br><small>ARCHIVE 07</small></div>
+    </section>
+    <section id="settings" class="panel hidden"><button class="close" data-close>×</button><p class="eyebrow">FIELD EQUIPMENT</p><h2>SETTINGS</h2><label>MASTER VOLUME <input id="volume" type="range" min="0" max="100" value="65"></label><label>CAMERA SENSITIVITY <input id="sensitivity" type="range" min="30" max="140" value="82"></label><label class="toggle-row">VHS IMAGE <input id="vhsToggle" type="checkbox" checked></label><p class="hint">Landscape orientation is requested when you begin. If your browser blocks it, rotate your device.</p></section>
+    <section id="credits" class="panel hidden"><button class="close" data-close>×</button><p class="eyebrow">BLACK WATER ARCHIVE</p><h2>CREDITS</h2><p>A small field recording from the edge of the known world.</p><p class="hint">Procedural forest, weather and soundscape. No two paths lead back the same way.</p></section>
+    <section id="pause" class="screen hidden"><div class="pause-box"><p class="eyebrow">RECORDING PAUSED</p><h2>THE WOODS<br>ARE LISTENING.</h2><button id="resume" class="primary">RETURN TO THE FOREST</button><button id="quit">END RECORDING</button></div></section>
+    <div id="hud" class="hidden">
+      <div class="top-left"><span class="rec-dot"></span><span>REC</span><span class="hud-divider"></span><span id="tapeTimer">00:00</span></div>
+      <div class="objective"><span class="objective-kicker">FIELD NOTE 01</span><span id="objectiveText">Find the cabin beyond the fork.</span></div>
+      <div class="crosshair"><i></i><b></b></div>
+      <div id="toast" class="toast"></div>
+      <div class="bottom-left"><div class="stick-base"><div class="stick-ring"></div><div class="stick-knob"></div></div><span>MOVE</span></div>
+      <div class="look-zone"><span>DRAG TO LOOK</span></div>
+      <button id="interact" class="interact hidden">[ TAP ] INTERACT</button>
+      <button id="pauseButton" aria-label="Pause">Ⅱ</button>
+      <div class="vignette"></div>
+    </div>
+    <div id="rotateNotice" class="rotate-notice"><span>↻</span><p>TURN YOUR DEVICE<br><small>THIS RECORDING PLAYS IN LANDSCAPE</small></p></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
