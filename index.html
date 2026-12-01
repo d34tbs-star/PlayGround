@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07100d" />
+  <title>BLACK PINE — Field Recording 07</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="view"></canvas>
+    <div id="vhs" aria-hidden="true"><div class="scanlines"></div><div class="noise"></div><div class="vhs-tear"></div><div class="vignette"></div></div>
+    <div id="timestamp" class="hud mono">REC <span class="rec-dot"></span><br>OCT 17 1994<br><span id="clock">21:14:08</span></div>
+    <div id="hud" class="hidden">
+      <div class="top-left mono"><span class="eyebrow">NORTH CASCADE · WASHINGTON</span><br><span id="location">THE OLD TRAIL</span></div>
+      <div class="objective mono"><span class="objective-icon">◈</span><span id="objective">Find the cabin. Stay on the trail.</span></div>
+      <div class="bottom-right mono"><span class="battery"><i></i><i></i><i></i><i></i><i></i></span> TAPE  <span id="tape">00:00</span></div>
+      <div id="hint" class="hint mono"></div>
+    </div>
+    <div id="reticle" class="hidden"><span></span></div>
+    <div id="joystick" class="hidden" aria-label="Movement joystick"><div class="joy-ring"><div id="joy-knob"></div></div><div class="joy-label mono">MOVE</div></div>
+    <div id="look-label" class="hidden mono">DRAG TO LOOK</div>
+    <div id="message" class="mono"></div>
+
+    <section id="menu" class="screen">
+      <div class="menu-backdrop"></div>
+      <div class="menu-content">
+        <div class="brand mono"><span class="brand-mark">B/P</span> NORTH CASCADE FIELD UNIT <span class="brand-line"></span> CAM 07</div>
+        <div class="title-wrap"><p class="kicker mono">A FOUND TAPE · OCTOBER 1994</p><h1>BLACK<br><em>PINE</em></h1><p class="subtitle">Somewhere in the woods, the rain never stops.</p></div>
+        <nav class="menu-buttons"><button id="play" class="primary"><span>01</span> PLAY <b>↗</b></button><button data-panel="settings"><span>02</span> SETTINGS</button><button data-panel="credits"><span>03</span> CREDITS</button><button id="exit"><span>04</span> EXIT</button></nav>
+        <div class="menu-footer mono"><span>FIELD RECORDING NO. 07</span><span>USE HEADPHONES FOR BEST EXPERIENCE</span><span>V 1.0 / 1994</span></div>
+      </div>
+      <div class="menu-side mono">21° 18' 09" N<br>47° 02' 31" W<br><br>NO SIGNAL<br>NO RETURN</div>
+    </section>
+    <section id="panel" class="screen hidden"><div class="panel-card"><button id="panel-close" class="close mono">[ ESC ] CLOSE</button><div id="panel-content"></div></div></section>
+    <section id="pause" class="screen hidden"><div class="pause-card"><p class="eyebrow mono">FIELD RECORDING 07 / PAUSED</p><h2>TAKE A BREATH.</h2><button id="resume" class="primary">RESUME <b>↗</b></button><button id="pause-settings">SETTINGS</button><p class="mono small">Move: joystick / WASD &nbsp; · &nbsp; Look: drag right / mouse</p></div></section>
+    <div id="rotate" class="mono"><div>↻</div><p>PLEASE ROTATE YOUR DEVICE<br><small>BLACK PINE IS BEST PLAYED IN LANDSCAPE</small></p></div>
+    <div id="loading" class="mono"><span class="loader-mark">B/P</span><p>DEVELOPING TAPE…</p><div class="load-bar"><i></i></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
