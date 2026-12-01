@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#07100e">
+  <title>HOLLOW PINES: THE LOST TRAIL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game" aria-label="Hollow Pines first-person horror game">
+    <canvas id="scene" aria-label="First person forest scene"></canvas>
+    <div id="vignette"></div><div id="grain"></div><div id="storm-flash"></div>
+
+    <section id="menu" class="screen visible">
+      <div class="menu-shade"></div>
+      <div class="menu-top"><span class="mark">HP<span> / </span>03</span><span class="eyebrow">A FIRST-PERSON PSYCHOLOGICAL HORROR</span><span class="sound-status"><i></i> SOUND ON</span></div>
+      <div class="menu-content">
+        <p class="chapter">NORTH CASCADE · OCTOBER 1998</p>
+        <h1>HOLLOW<br><em>PINES</em></h1>
+        <p class="subtitle">THE LOST TRAIL</p>
+        <div class="menu-rule"></div>
+        <p class="menu-copy">The storm came in fast.<br>Someone is still out there.</p>
+        <nav class="menu-actions">
+          <button id="new-game" class="menu-button primary"><span>01</span> Begin the search <b>↗</b></button>
+          <button id="continue-game" class="menu-button" hidden><span>02</span> Continue <b>↗</b></button>
+          <button id="settings-button" class="menu-button"><span>02</span> Settings <b>↗</b></button>
+          <button id="credits-button" class="menu-button"><span>03</span> Credits <b>↗</b></button>
+        </nav>
+      </div>
+      <div class="menu-bottom"><span>HEADPHONES RECOMMENDED</span><span>WASD MOVE <i>·</i> MOUSE LOOK <i>·</i> E INTERACT</span><span>© HOLLOW PINES FIELD OFFICE</span></div>
+    </section>
+
+    <section id="settings-panel" class="dialog hidden">
+      <button class="close-dialog" data-close="settings-panel">×</button><p class="eyebrow">FIELD EQUIPMENT</p><h2>Settings</h2>
+      <label class="setting-row">Look sensitivity <span id="sens-value">0.8</span><input id="sensitivity" type="range" min="0.25" max="1.8" step="0.05" value="0.8"></label>
+      <label class="setting-row">Master volume <span id="volume-value">70%</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+      <label class="setting-row">Voice narration <span><input id="voice-toggle" type="checkbox" checked> On</span></label>
+      <p class="fine-print">On phones, drag anywhere on the right side to look. Use the left stick to walk.</p>
+    </section>
+    <section id="credits-panel" class="dialog hidden"><button class="close-dialog" data-close="credits-panel">×</button><p class="eyebrow">A FIELD NOTE</p><h2>Credits</h2><p class="credit-title">HOLLOW PINES<br><em>THE LOST TRAIL</em></p><p>An independent interactive ghost story.<br>Built for the ones who kept looking.</p><p class="fine-print">Every trail leads somewhere. Not every way back leads home.</p></section>
+
+    <section id="hud" class="hidden" aria-live="polite">
+      <div class="hud-top"><div class="location"><span class="tiny-label">SEARCH AREA</span><strong id="location-name">THE OLD TRAIL</strong></div><div class="objective"><span class="tiny-label">CURRENT OBJECTIVE</span><strong id="objective-text">Find signs of Eli</strong></div><button id="pause-button" aria-label="Pause">Ⅱ</button></div>
+      <div class="objective-toast" id="objective-toast"></div>
+      <div id="crosshair"><i></i><i></i></div>
+      <div id="interact-prompt" class="hidden"><span class="keycap">E</span><span id="prompt-text">Examine</span></div>
+      <div class="bottom-left"><div class="battery"><span>◉</span><div><i id="battery-fill"></i></div><small id="battery-text">FLASHLIGHT 84%</small></div><div class="inventory-peek" id="clue-count">EVIDENCE <b>0 / 5</b></div></div>
+      <div id="subtitle-box" class="hidden"><span id="speaker-label">MARA</span><p id="subtitle-text"></p></div>
+      <div id="clue-card" class="hidden"><span class="eyebrow">EVIDENCE RECOVERED</span><h3 id="clue-title"></h3><p id="clue-description"></p><button id="close-clue">CONTINUE <b>↗</b></button></div>
+      <div id="event-caption" class="hidden"></div>
+      <div id="inventory-panel" class="overlay-panel hidden"><button class="close-dialog" data-close="inventory-panel">×</button><p class="eyebrow">MARA'S FIELD NOTES</p><h2>Evidence <small id="inventory-count">0 / 5</small></h2><div id="inventory-list"></div></div>
+      <div id="pause-panel" class="overlay-panel hidden"><p class="eyebrow">THE RAIN DOESN'T STOP</p><h2>Paused</h2><button class="wide-action" id="resume-button">Return to the trail <b>↗</b></button><button class="wide-action" id="journal-button">Review field notes <b>↗</b></button><button class="wide-action" id="save-menu-button">Save &amp; return to title <b>↗</b></button><p class="fine-print">Progress saves automatically when evidence is found.</p></div>
+      <div id="decision-panel" class="overlay-panel hidden"><p class="eyebrow">THE TRAIL DIVIDES</p><h2 id="decision-title">Which way?</h2><p id="decision-copy"></p><button class="wide-action decision-option" data-choice="compass">Follow the compass <b>↗</b></button><button class="wide-action decision-option" data-choice="marks">Follow Eli's marks <b>↗</b></button></div>
+      <div id="ending-panel" class="overlay-panel hidden"><p class="eyebrow">THE SEARCH IS OVER</p><h2>What will you leave behind?</h2><p>Whatever you choose, the woods will remember.</p><button class="wide-action ending-option" data-ending="wayout">Take Eli and leave <b>↗</b></button><button class="wide-action ending-option" data-ending="marker">Hold the trail open <b>↗</b></button><button class="wide-action ending-option" data-ending="nosignal">End the signal <b>↗</b></button></div>
+      <div id="ending-card" class="ending-card hidden"><p class="eyebrow">HOLLOW PINES · FIELD REPORT</p><h2 id="ending-title"></h2><p id="ending-copy"></p><button id="ending-return" class="wide-action">Return to title <b>↗</b></button></div>
+      <div id="mobile-controls" class="hidden"><div id="stick-zone"><div id="stick-base"><div id="stick-knob"></div></div></div><div class="mobile-buttons"><button id="mobile-interact">E</button><button id="mobile-flash">◉</button><button id="mobile-notes">≡</button></div></div>
+      <div class="desktop-help"><kbd>WASD</kbd> MOVE <kbd>E</kbd> EXAMINE <kbd>F</kbd> FLASHLIGHT <kbd>J</kbd> NOTES <kbd>ESC</kbd> PAUSE</div>
+    </section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
