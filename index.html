@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#172b28" />
+  <title>MYSTIC TALES — El eco del bosque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Mundo de Mystic Tales"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><strong>MYSTIC <i>TALES</i></strong><small>EL ECO DEL BOSQUE</small></div></div>
+      <div class="region-pill"><span class="region-dot"></span><span id="regionName">VILLA LUMEN</span><span class="weather">☀  21°</span></div>
+      <div class="top-actions"><button class="icon-btn" data-panel="map" title="Mapa">⌖</button><button class="icon-btn" data-panel="journal" title="Diario">▤</button><button class="icon-btn" data-panel="bag" title="Mochila">◇</button><button class="icon-btn sound-btn" id="soundBtn" title="Sonido">♫</button></div>
+    </header>
+    <section class="hud-left">
+      <div class="profile"><div class="avatar">✿</div><div class="profile-info"><b>ARIA</b><span>Exploradora · Nv. <strong id="level">1</strong></span></div><div class="sun-token">✦ <span id="coins">24</span></div></div>
+      <div class="xp-track"><span id="xpBar"></span></div>
+      <div class="quest-card"><div class="eyebrow"><span class="quest-icon">✧</span> MISIÓN ACTUAL <button id="questCollapse">⌃</button></div><b id="questTitle">La canción perdida</b><p id="questText">Habla con la Guardiana Elowen en la plaza.</p><div class="quest-progress"><span id="questProgress">0 / 1</span><div class="progress-line"><i id="questBar"></i></div></div></div>
+    </section>
+    <div class="location-label"><div class="loc-symbol">⌂</div><div><small>EXPLORANDO</small><b id="locationLabel">Plaza de Lumen</b></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="interaction-hint" id="hint"><span>Ｅ</span><b>Hablar</b></div>
+    <section class="hud-right"><div class="party-card"><div class="party-head"><span>COMPAÑERA</span><span class="online-dot"></span></div><div class="party-body"><div class="creature-mini mosskin-icon">❋</div><div class="creature-data"><b id="partyName">Musguito</b><small id="partyType">Brote · Nv. 3</small><div class="hp-line"><i id="partyHp"></i></div></div><span class="hp-text" id="partyHpText">24/24</span></div></div><div class="quick-actions"><button data-panel="creatures"><span>♧</span>Equipo</button><button data-panel="bag"><span>◇</span>Bolsa</button><button data-panel="journal"><span>✧</span>Diario</button></div></section>
+    <div class="bottom-hud"><div class="controls-note"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>mover</span><kbd>E</kbd><span>interactuar</span></div><div class="nearby-note"><span class="sparkle">✦</span> Explora para encontrar secretos</div><div class="save-status" id="saveStatus">⟳ Guardado automático</div></div>
+    <div class="touch-controls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><div class="touch-actions"><button class="touch-menu" data-panel="bag">◇</button><button class="touch-interact" id="touchInteract">E</button></div></div>
+    <div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
